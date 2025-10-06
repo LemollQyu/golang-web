@@ -1,0 +1,17 @@
+{{define "layout1"}}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Title}}</title>
+	  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{{template "header1" .}}
+<h1> dari layout.html {{.Name}} </h1>
+{{template "footer1" .}}
+</body>
+</html>
+
+{{ end }}

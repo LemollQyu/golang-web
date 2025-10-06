@@ -1,0 +1,30 @@
+package web
+
+import (
+	"testing"
+	"net/http"
+	"fmt"
+)
+
+type LogMiddleware struct {
+	Handler http.Handler
+}
+
+func (middleware *LogMiddleware) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	fmt.Println("Sebelum di execute Handler")
+	
+	middleware.Handler.ServeHTTP(w, r)
+	fmt.Println("Setelah di execute Handler")
+}
+
+func TestMiddleware(t *testing.T){
+	
+
+	server := http.Server{
+		Addr: "localhost:8080",
+		Handler: http.HandlerFunc(DownloadFile),
+	}
+
+		err := server.ListenAndServe()
+		if err != nil { panic(err) }
+}
